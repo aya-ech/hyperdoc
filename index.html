@@ -31,7 +31,7 @@ header a{color:#fff;font-weight:700;text-decoration:none}#prog{font-size:15px;di
 #eye text{font-weight:700;font-size:24px;fill:#2e0a17;text-anchor:middle;pointer-events:none}#eye .seen{fill:#ffb26b;stroke:#2e0a17;stroke-width:2}
 #pupil{position:absolute;inset:27%;border-radius:50%;overflow:hidden;background:#2e0a17;border:6px solid #fff;display:grid;place-items:center;font-size:clamp(40px,6vw,68px);font-weight:800;transition:transform .15s ease-out}
 #pupil img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.vid{aspect-ratio:16/9;width:100%;border-radius:14px;overflow:hidden;background:#2e0a17;color:#fff;display:grid;place-items:center;text-align:center;padding:14px}.vid.has{padding:0}.vid iframe{width:100%;height:100%;border:0}.vid b{display:block;font-size:19px}.vid span{font-size:15px;color:#f3d3da}
+.vid{aspect-ratio:16/9;width:100%;border-radius:14px;overflow:hidden;background:#2e0a17;color:#fff;display:grid;place-items:center;text-align:center;padding:14px}.vid.has{padding:0}.vid.has{aspect-ratio:9/16;max-width:320px;background:#000}.vid.has[data-v=pitch]{aspect-ratio:4/5;max-width:455px}.hero .vid.has{max-width:300px;margin-inline:auto}.vl{display:inline-block;margin-top:8px;font-size:15px}.hero .vl{color:#fff}.vid iframe{width:100%;height:100%;border:0}.vid b{display:block;font-size:19px}.vid span{font-size:15px;color:#f3d3da}
 #peek{min-height:104px;margin-top:16px}#peek b{font-size:20px}#peek p{margin:.2em 0}
 @media(max-width:1020px){.hg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#eye{grid-column:1/-1;grid-row:2}.hi{grid-column:1/-1;text-align:center}.hi p{margin-inline:auto}.side{grid-column:1/-1;max-width:560px;margin:auto;width:100%}}
 </style>
@@ -91,14 +91,20 @@ dl{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:12px 24p
 <footer class="band" style="background:var(--blue);color:#fff" id="contact"><div class="in"><h2 id="bye">Let's talk</h2><p style="font-size:20px;overflow-wrap:anywhere"><a style="color:#fff" href="mailto:echbanielidrissiaya@gmail.com">echbanielidrissiaya@gmail.com</a></p><div class="row"><a class="btn" style="background:#fff;color:#7a1f3d" href="https://www.linkedin.com/in/aya-echbani-el-idrissi-b2777026a">LinkedIn</a><a class="btn" style="background:#fff;color:#7a1f3d" href="https://github.com/aya-ech">GitHub</a><a class="btn" style="background:#2e0a17" href="#home">Back to the eye</a></div><p style="margin-top:36px;font-size:15px;color:#fae8eb">Digitalised Professional Communication Skills, Pr. Abderrahim Chalfaouat, ENSET Mohammedia, 2026-2027</p></div></footer>
 
 <script>
-/* ===== A MODIFIER : colle ici l'identifiant YouTube de chaque video.
-   Exemple : https://youtu.be/AbC123xyz_0  ->  "AbC123xyz_0" ===== */
-const VIDEOS = { intro: "", resume: "", pitch: "" };
+/* ===== A MODIFIER : colle le lien complet de chaque video entre les guillemets.
+   Google Drive : https://drive.google.com/file/d/.../view   (acces "Tous les utilisateurs disposant du lien")
+   YouTube :      https://youtu.be/...                        ===== */
+const VIDEOS = {
+  intro:  "https://drive.google.com/file/d/1QnR9nX755urZbGAtZwpXCkxHvx_bS-G-/view",   // presentation de l'hyperdoc (page d'accueil)
+  resume: "https://drive.google.com/file/d/1xQQa4FXpBq5QsfoCq8PxdJBhsLCmy4JA/view",   // video resume
+  pitch:  "https://drive.google.com/file/d/1jGjwtkAui0n2ePFS7rxcl324L5o1Bqzz/view"    // pitch PhishEye
+};
 </script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-for(const v of $$('.vid')){const id=VIDEOS[v.dataset.v];if(id){v.classList.add('has');v.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}" title="${v.dataset.v} video" allowfullscreen></iframe>`}}
+const embed=u=>{let m;if(m=u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?.*id=)([\w-]+)/))return[`https://drive.google.com/file/d/${m[1]}/preview`,`https://drive.google.com/file/d/${m[1]}/view`];if(m=u.match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([\w-]{11})/))return[`https://www.youtube-nocookie.com/embed/${m[1]}`,`https://youtu.be/${m[1]}`]};
+for(const v of $$('.vid')){const e=embed(VIDEOS[v.dataset.v].trim());if(e){v.classList.add('has');v.innerHTML=`<iframe src="${e[0]}" title="${v.dataset.v} video" allow="autoplay; fullscreen" allowfullscreen></iframe>`;v.insertAdjacentHTML('afterend',`<a class="vl" href="${e[1]}" target="_blank" rel="noopener">Open the video in a new tab</a>`)}}
 if(location.protocol.startsWith('http'))for(const a of $$('[data-f]'))fetch(a.href,{method:'HEAD'}).then(r=>{if(!r.ok)a.remove()}).catch(()=>a.remove());
 
 const S=[['application','Job','application','The Wavestone offer, with the resume and cover letter I tailored to it.'],['match','Match','the offer','Choose a requirement and see the proof light up on my resume.'],['portfolio','Digital','portfolio','Internships, projects, skills and certifications.'],['linkedin','LinkedIn','','My profile and the checklist behind it.'],['videos','Videos','','My video resume and the PhishEye pitch.'],['career','Career','skills','Hidden job market, networking and interview practice.'],['phish','Spot','the phish','A five-link challenge inspired by PhishEye.']];
